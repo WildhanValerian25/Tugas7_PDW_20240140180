@@ -1,0 +1,247 @@
+.biodata-main {
+  padding: 4rem;
+  display: flex;
+  justify-content: center;
+}
+
+.form-wrapper {
+  width: 100%;
+  max-width: 760px;
+}
+
+.form-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.form-card-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 2rem 2.5rem;
+  border-bottom: 1px solid var(--border);
+  background: rgba(200,245,66,0.04);
+}
+
+.form-card-icon { font-size: 1.5rem; }
+
+.form-card-header h2 {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.biodata-form {
+  padding: 2rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+fieldset {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+legend {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--accent);
+  padding: 0 0.5rem;
+  letter-spacing: 0.02em;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-group label {
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  transition: border-color 0.2s, background 0.2s;
+  outline: none;
+  resize: vertical;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: rgba(255,255,255,0.2);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--accent);
+  background: rgba(200,245,66,0.04);
+}
+
+.form-group select option {
+  background: #1a1a24;
+  color: var(--text);
+}
+
+/* Radio custom */
+.radio-group, .checkbox-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+.radio-label, .checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: var(--text);
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  transition: all 0.2s;
+  user-select: none;
+}
+
+.radio-label input, .checkbox-label input {
+  display: none;
+}
+
+.radio-label:hover, .checkbox-label:hover {
+  border-color: var(--accent);
+  background: rgba(200,245,66,0.06);
+}
+
+.radio-label input:checked ~ span,
+.radio-label input:checked + span + * {
+  color: var(--accent);
+}
+
+.radio-custom, .checkbox-custom {
+  width: 14px; height: 14px;
+  border: 2px solid var(--muted);
+  border-radius: 50%;
+  display: inline-block;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.checkbox-custom { border-radius: 3px; }
+
+.radio-label input:checked + .radio-custom {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.checkbox-label input:checked + .checkbox-custom {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+/* Form actions */
+.form-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: flex-end;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.btn-reset {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  padding: 0.8rem 1.75rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  transition: all 0.2s;
+}
+
+.btn-reset:hover {
+  border-color: rgba(255,255,255,0.2);
+  color: var(--text);
+}
+
+.btn-submit {
+  background: var(--accent);
+  border: none;
+  color: #0a0a0f;
+  padding: 0.8rem 2rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.btn-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(200,245,66,0.3);
+}
+
+/* Success message */
+.success-msg {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 2.5rem;
+  background: rgba(200,245,66,0.08);
+  border-top: 1px solid rgba(200,245,66,0.2);
+  color: var(--accent);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+/* Back bar */
+.back-bar {
+  padding: 2rem 4rem;
+}
+
+.btn-back {
+  display: inline-block;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.85rem;
+  transition: color 0.2s;
+}
+
+.btn-back:hover { color: var(--text); }
+
+@media (max-width: 768px) {
+  .biodata-main { padding: 2rem 1.5rem; }
+  .form-card-header, .biodata-form { padding: 1.5rem; }
+  .form-row { grid-template-columns: 1fr; }
+  .back-bar { padding: 1.5rem; }
+}

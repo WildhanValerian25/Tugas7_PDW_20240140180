@@ -1,0 +1,194 @@
+.hobi-main {
+  padding: 4rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 5rem;
+}
+
+/* === INTRO === */
+.hobi-intro-text {
+  margin-top: 1.5rem;
+  max-width: 700px;
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+/* === HOBI CARDS === */
+.hobi-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+.hobi-card.featured {
+  grid-column: span 2;
+}
+
+.hobi-card {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  min-height: 220px;
+  transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+  cursor: default;
+}
+
+.hobi-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(200,245,66,0.2);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.4);
+}
+
+.hobi-card-bg {
+  position: absolute; inset: 0;
+  z-index: 0;
+}
+
+.hobi-card-content {
+  position: relative; z-index: 1;
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  height: 100%;
+}
+
+.hobi-emoji {
+  font-size: 2.25rem;
+  margin-bottom: 0.25rem;
+}
+
+.hobi-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.hobi-card p {
+  color: rgba(240,237,232,0.7);
+  font-size: 0.875rem;
+  line-height: 1.7;
+  flex: 1;
+}
+
+.hobi-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+}
+
+.hobi-tags span {
+  font-size: 0.7rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 99px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.1);
+  letter-spacing: 0.03em;
+}
+
+/* === QUOTE === */
+.quote-section {
+  border-left: 3px solid var(--accent);
+  padding-left: 2rem;
+}
+
+.quote-section blockquote p {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+  font-style: italic;
+  line-height: 1.5;
+  margin-bottom: 1rem;
+}
+
+.quote-section blockquote cite {
+  font-size: 0.85rem;
+  color: var(--accent);
+  font-style: normal;
+  letter-spacing: 0.05em;
+}
+
+/* === REKOMENDASI === */
+.rek-grid {
+  margin-top: 2rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.25rem;
+}
+
+.rek-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  transition: border-color 0.25s, transform 0.25s;
+}
+
+.rek-card:hover {
+  border-color: rgba(200,245,66,0.2);
+  transform: translateY(-2px);
+}
+
+.rek-cat {
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+}
+
+.rek-card h4 {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.rek-card p {
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.5;
+  flex: 1;
+}
+
+.rek-link {
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 500;
+  transition: opacity 0.2s;
+  margin-top: 0.25rem;
+}
+.rek-link:hover { opacity: 0.75; }
+
+.back-bar {
+  padding: 2rem 4rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.btn-back {
+  display: inline-block;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.85rem;
+  transition: color 0.2s;
+}
+.btn-back:hover { color: var(--text); }
+
+@media (max-width: 900px) {
+  .hobi-cards { grid-template-columns: 1fr 1fr; }
+  .hobi-card.featured { grid-column: span 2; }
+}
+
+@media (max-width: 600px) {
+  .hobi-main { padding: 2rem 1.5rem; gap: 3rem; }
+  .hobi-cards { grid-template-columns: 1fr; }
+  .hobi-card.featured { grid-column: span 1; }
+  .back-bar { padding: 1.5rem; }
+}
